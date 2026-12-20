@@ -148,11 +148,17 @@
           <!-- Dynamically populated with pills -->
         </div>
 
-        <!-- Right: Grammar Summary Quick Button -->
-        <button onclick="scrollToSection('grammar-summary-section')" class="touch-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition whitespace-nowrap" title="前往 1～16 單元文法要點總整理">
-          <i class="fa-solid fa-book-open text-xs"></i>
-          <span>文法要點</span>
-        </button>
+        <!-- Right: Vocab & Grammar Summary Quick Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="scrollToSection('vocab-summary-section')" class="touch-btn shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition whitespace-nowrap" title="前往 1～16 單元常用單字總整理">
+            <i class="fa-solid fa-book-bookmark text-xs"></i>
+            <span>常用單字</span>
+          </button>
+          <button onclick="scrollToSection('grammar-summary-section')" class="touch-btn shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition whitespace-nowrap" title="前往 1～16 單元文法要點總整理">
+            <i class="fa-solid fa-book-open text-xs"></i>
+            <span>文法要點</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -183,11 +189,15 @@
         <!-- Javascript will inject chapter navigation items -->
       </nav>
 
-      <!-- Sidebar Bottom Grammar Quick Button -->
-      <div class="p-3 border-t border-stone-100 bg-stone-50">
-        <button onclick="scrollToSection('grammar-summary-section'); document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden');" class="touch-btn w-full py-2.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+      <!-- Sidebar Bottom Vocab & Grammar Quick Buttons -->
+      <div class="p-3 border-t border-stone-100 bg-stone-50 grid grid-cols-2 gap-2">
+        <button onclick="scrollToSection('vocab-summary-section'); document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden');" class="touch-btn w-full py-2.5 px-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>常用單字</span>
+        </button>
+        <button onclick="scrollToSection('grammar-summary-section'); document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden');" class="touch-btn w-full py-2.5 px-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
           <i class="fa-solid fa-book-open"></i>
-          <span>文法要點（1～16 總整理）</span>
+          <span>文法要點</span>
         </button>
       </div>
     </aside>
@@ -736,6 +746,96 @@
                   <i class="fa-solid fa-volume-high"></i> 發音
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vocabulary Summary Section: All Units 1~16 Core Vocabulary -->
+      <section id="vocab-summary-section" class="chapter-section bg-white rounded-3xl p-5 sm:p-8 border border-amber-200 shadow-md scroll-mt-32 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-400 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </div>
+            <div>
+              <span class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-1">全學期詞彙總複習</span>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900">1～16 單元常用單字總整理</h3>
+              <p class="text-xs sm:text-sm text-stone-500 mt-1">完整統整第 1.1 至第 16 單元常用單字，支援即時檢索、分類篩選、點擊發音與勘誤補充說明。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs & Instant Search -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div id="vocab-filter-tabs" class="flex flex-wrap gap-2">
+            <button onclick="renderVocabSummary('all')" data-vfilter="all" class="vocab-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-white shadow-sm transition">
+              全部單元（<span id="vocab-total-count">0</span> 詞）
+            </button>
+            <button onclick="renderVocabSummary('part1')" data-vfilter="part1" class="vocab-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-amber-50 hover:text-amber-800 transition">
+              前半學期（1.1～8.2）
+            </button>
+            <button onclick="renderVocabSummary('part2')" data-vfilter="part2" class="vocab-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-amber-50 hover:text-amber-800 transition">
+              後半學期（10.1～13.2）
+            </button>
+            <button onclick="renderVocabSummary('culture')" data-vfilter="culture" class="vocab-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-amber-50 hover:text-amber-800 transition">
+              文化專題（14～16）
+            </button>
+          </div>
+          <div class="relative w-full md:w-64 shrink-0">
+            <input id="vocab-summary-search" type="text" placeholder="搜尋單字、假名、中文..." class="w-full text-sm pl-9 pr-3 py-2 bg-stone-100 border border-stone-200 rounded-xl focus:ring-2 focus:ring-amber-400 focus:bg-white outline-none transition">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-stone-400 text-sm"></i>
+          </div>
+        </div>
+
+        <!-- Grouped Vocabulary List -->
+        <div id="vocab-summary-list" class="space-y-5">
+          <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Corrections, Easily Confused Words & High-Frequency Supplements -->
+        <div class="bg-gradient-to-br from-amber-50/80 via-white to-rose-50/50 rounded-3xl p-4 sm:p-6 border border-amber-200 space-y-5">
+          <div class="flex items-center gap-2 border-b border-amber-200/80 pb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </span>
+            <h4 class="font-bold text-stone-900 text-base sm:text-lg">單字勘誤修正、易混淆辨析與延伸補充</h4>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base leading-relaxed">
+            <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs space-y-1.5">
+              <div class="font-bold text-rose-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-wrench text-xs"></i> 1. 原單字表勘誤與細節補正
+              </div>
+              <ul class="text-stone-700 text-sm space-y-1.5">
+                <li>• <strong>4.1 吉祥寺</strong>：<span class="font-jp font-bold">散策します</span> 原假名欄誤植為漢字，已修正為 <strong class="text-rose-600 font-jp">さんさくします</strong>。</li>
+                <li>• <strong>5.1 ラーメン</strong>：<span class="font-jp font-bold">炒飯（チャーハン）</span> 已獨立校正語音朗讀，避免重複唸出兩次。</li>
+                <li>• <strong>12.1 天ぷら</strong>：<span class="font-jp font-bold">白身魚（しろみざかな）</span> 補充為「白肉魚（如鯛魚、比目魚）」，避免誤解為吻仔魚。</li>
+                <li>• <strong>13.1 赤福</strong>：<span class="font-jp font-bold">眞心</span> 為舊字體（現代常用「真心」），注意連濁讀作 <strong class="text-rose-600 font-jp">まごころ</strong>；<span class="font-jp font-bold">赤心慶福</span> 讀作 <strong class="text-rose-600 font-jp">せきしんけいふく</strong>。</li>
+                <li>• <strong>13.2 草莓蛋糕</strong>：<span class="font-jp font-bold">モンブラン</span> 補充完整譯名為「蒙布朗（栗子蛋糕）」。</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs space-y-1.5">
+              <div class="font-bold text-amber-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-scale-balanced text-xs"></i> 2. 同音異字與常考易錯讀音
+              </div>
+              <ul class="text-stone-700 text-sm space-y-1.5">
+                <li>• <strong>あつい三兄弟</strong>：<span class="font-jp font-bold">熱い</span>（食物滾燙）／<span class="font-jp font-bold">暑い</span>（天氣炎熱）／<span class="font-jp font-bold">厚い</span>（厚度厚）。</li>
+                <li>• <strong>紅豆餡區分</strong>：<span class="font-jp font-bold">こし餡（こしあん）</span> 為過篩細紅豆沙；保留顆粒為 <span class="font-jp font-bold">つぶ餡（つぶあん）</span>。</li>
+                <li>• <strong>一字之差</strong>：<span class="font-jp font-bold">禁煙（きんえん）</span> vs <span class="font-jp font-bold">喫煙（きつえん）</span>；<span class="font-jp font-bold">マスク</span> 在藥妝情境指「面膜」，日常亦指「口罩」。</li>
+                <li>• <strong>連濁與特殊訓讀</strong>：<span class="font-jp font-bold">手水舎（てみずしゃ）、商店街（しょうてんがい）、出汁（だし）、手羽先（てばさき）、豚汁（ぶたじる）、紅生姜（べにしょうが）、万年筆（まんねんひつ）</span>。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Supplementary High-Frequency Words from Dialogues & Quizzes -->
+          <div class="bg-white p-4 rounded-2xl border border-amber-200/80 space-y-3">
+            <div class="font-bold text-stone-900 text-sm sm:text-base flex items-center gap-1.5">
+              <i class="fa-solid fa-star text-amber-500"></i> 3. 課文與測驗高頻延伸單字補充（原單字表未單獨列出但常考）
+            </div>
+            <div id="vocab-extra-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              <!-- Populated by JavaScript -->
             </div>
           </div>
         </div>
@@ -1575,12 +1675,12 @@
           { item: "履きます", pattern: "履いてみます", romaji: "Haite mimasu.", zh: "試穿（鞋褲裙）看看。" }
         ],
         vocab: [
-          { jp: "古着屋・古本屋", kana: "ふるぎや・ふるほんや", romaji: "furugiya / furuhon'ya", zh: "二手衣店 / 二手書店" },
+          { jp: "古着屋・古本屋", kana: "ふるぎや・ふるほんや", romaji: "furugiya / furuhon'ya", zh: "二手衣店 / 二手書店", speech: "ふるぎや、ふるほんや" },
           { jp: "営業時間", kana: "えいぎょうじかん", romaji: "eigyō jikan", zh: "營業時間" },
           { jp: "ハンドメイド", kana: "ハンドメイド", romaji: "handomeido", zh: "手作創作商品" },
           { jp: "文房具", kana: "ぶんぼうぐ", romaji: "bunbōgu", zh: "日系文具" },
           { jp: "アクセサリー", kana: "アクセサリー", romaji: "akusesarī", zh: "飾品配件" },
-          { jp: "散策します", kana: "散策します", romaji: "sansaku shimasu", zh: "漫步散策" },
+          { jp: "散策します", kana: "さんさくします", romaji: "sansaku shimasu", zh: "漫步散策", speech: "さんさくします" },
           { jp: "ファッション", kana: "ファッション", romaji: "fasshon", zh: "流行時尚" },
           { jp: "商店街", kana: "しょうてんがい", romaji: "shōtengai", zh: "在地商店街", speech: "しょうてんがい" }
         ],
@@ -1669,14 +1769,14 @@
           { item: "撮ります", pattern: "撮ってもいいですか", romaji: "Totte mo ii desu ka.", zh: "可以拍照嗎？" }
         ],
         vocab: [
-          { jp: "化粧品・化粧水", kana: "けしょうひん・けしょうすい", romaji: "keshōhin / keshōsui", zh: "化妝品 / 化妝水", speech: "けしょうひん、けしょうすい" },
-          { jp: "スニーカー", kana: "スニーカー", romaji: "sunīkā", zh: "運動鞋" },
-          { jp: "マスク", kana: "マスク", romaji: "masuku", zh: "面膜" },
-          { jp: "サイズ", kana: "サイズ", romaji: "saizu", zh: "尺寸" },
-          { jp: "日焼け止め", kana: "ひやけどめ", romaji: "hiyakedome", zh: "防曬油" },
-          { jp: "サンダル", kana: "サンダル", romaji: "sandaru", zh: "涼鞋" },
-          { jp: "スキンケア", kana: "スキンケア", romaji: "sukinkea", zh: "護膚用品" },
-          { jp: "メイク落とし", kana: "メイクおとし", romaji: "meikuotoshi", zh: "卸妝油" }
+          { jp: "味玉・メンマ", kana: "あじたま・メンマ", romaji: "ajitama / menma", zh: "滷蛋（溏心蛋）/ 筍乾", speech: "あじたま、メンマ" },
+          { jp: "豚骨・味噌", kana: "とんこつ・みそ", romaji: "tonkotsu / miso", zh: "豬骨 / 味噌", speech: "とんこつ、みそ" },
+          { jp: "替え玉", kana: "かえだま", romaji: "kaedama", zh: "追加麵（加麵）", speech: "かえだま" },
+          { jp: "レンゲ・スプーン", kana: "レンゲ・スプーン", romaji: "renge / supūn", zh: "湯匙" },
+          { jp: "大盛り・少なめ", kana: "おおもり・すくなめ", romaji: "ōmori / sukuname", zh: "多一點（大碗）/ 少一點", speech: "おおもり、すくなめ" },
+          { jp: "トッピング", kana: "トッピング", romaji: "toppingu", zh: "配料（加料）" },
+          { jp: "炒飯（チャーハン）", kana: "チャーハン", romaji: "chāhan", zh: "炒飯", speech: "チャーハン" },
+          { jp: "ご当地", kana: "ごとうち", romaji: "gotōchi", zh: "當地（地方特色）", speech: "ごとうち" }
         ],
         phrases: [
           { scene: "詢問試用品", jp: "このサンプルはありますか。", ruby: "このサンプルはありますか。", romaji: "Kono sanpuru wa arimasu ka.", zh: "有這個試用品嗎？" },
@@ -3130,8 +3230,8 @@
           { jp: "揚げ物", kana: "あげもの", romaji: "agemono", zh: "炸物" },
           { jp: "つゆ", kana: "つゆ", romaji: "tsuyu", zh: "混合醬油調味料（天婦羅醬汁）" },
           { jp: "海鮮", kana: "かいせん", romaji: "kaisen", zh: "海鮮" },
-          { jp: "白身魚", kana: "しろみざかな", romaji: "shiromizakana", zh: "白魚" },
-          { jp: "衣", kana: "ころも", romaji: "koromo", zh: "麵衣" },
+          { jp: "白身魚", kana: "しろみざかな", romaji: "shiromizakana", zh: "白肉魚（鯛魚、比目魚等）", speech: "しろみざかな" },
+          { jp: "衣", kana: "ころも", romaji: "koromo", zh: "麵衣", speech: "ころも" },
           { jp: "食材", kana: "しょくざい", romaji: "shokuzai", zh: "食材" },
           { jp: "野菜", kana: "やさい", romaji: "yasai", zh: "蔬菜" },
           { jp: "サクサク / ジューシー", kana: "サクサク / ジューシー", romaji: "sakusaku / jūshī", zh: "酥脆的 / 多汁的" }
@@ -3822,7 +3922,7 @@
           { jp: "ロールケーキ", kana: "ロールケーキ", romaji: "rōrukēki", zh: "蛋糕捲" },
           { jp: "プリン", kana: "プリン", romaji: "purin", zh: "布丁" },
           { jp: "マカロン", kana: "マカロン", romaji: "makaron", zh: "馬卡龍" },
-          { jp: "モンブラン", kana: "モンブラン", romaji: "momburan", zh: "蒙布朗 / 栗子" },
+          { jp: "モンブラン", kana: "モンブラン", romaji: "momburan", zh: "蒙布朗（栗子蛋糕）" },
           { jp: "ミルフィーユ", kana: "ミルフィーユ", romaji: "mirufīyu", zh: "千層酥" }
         ],
         phrases: [
@@ -4589,6 +4689,145 @@
       `).join('');
     }
 
+    // 單字補充與勘誤標註（對應各單元特定詞彙）
+    const VOCAB_NOTES_MAP = {
+      '散策します': '勘誤：原假名欄誤植漢字，正確讀音為 さんさくします',
+      'マスク': '補充：藥妝店多指「面膜」，日常亦指「口罩」',
+      '熱い・暑い': '辨析：熱い（食物燙）／暑い（天氣熱）',
+      '手水舎': '易錯讀音：てみずしゃ（非 てすいしゃ）',
+      '豚汁': '易錯讀音：ぶたじる（教材標準）',
+      '紅生姜': '易錯讀音：べにしょうが',
+      '出汁': '易錯讀音：だし（高湯）',
+      '手羽先': '連濁提醒：てばさき（羽讀作 ば）',
+      '白身魚': '補充：指白肉魚（如鯛魚、比目魚）',
+      '眞心': '補充：舊字體，同「真心」，連濁讀 まごころ',
+      'こし餡': '辨析：細豆沙（顆粒紅豆餡為 つぶ餡）',
+      '赤心慶福': '讀音提醒：せきしんけいふく',
+      '万年筆': '讀音提醒：まんねんひつ'
+    };
+
+    // 課文與測驗高頻延伸單字（原單字表未單獨列出但常考）
+    const EXTRA_VOCAB_SUPPLEMENTS = [
+      { unit: '1.2 電車', jp: '改札口', kana: 'かいさつぐち', romaji: 'kaisatsuguchi', zh: '驗票閘門', speech: 'かいさつぐち' },
+      { unit: '3.1 浅草', jp: '無料・有料', kana: 'むりょう・ゆうりょう', romaji: 'muryō / yūryō', zh: '免費 / 需付費', speech: 'むりょう、ゆうりょう' },
+      { unit: '3.2 上野', jp: 'お通し', kana: 'おとおし', romaji: 'otōshi', zh: '居酒屋迎賓小菜（座位費）', speech: 'おとおし' },
+      { unit: '6.2 たこ焼き', jp: '二度付け禁止', kana: 'にどづけきんし', romaji: 'nidozuke kinshi', zh: '禁止回沾醬汁', speech: 'にどづけきんし' },
+      { unit: '11.2 早餐', jp: '喫茶店', kana: 'きっさてん', romaji: 'kissaten', zh: '傳統日式咖啡館', speech: 'きっさてん' },
+      { unit: '13.1 赤福', jp: '日持ち', kana: 'ひもち', romaji: 'himochi', zh: '食物保存期限', speech: 'ひもち' },
+      { unit: '15 日劇', jp: 'マナーモード', kana: 'マナーモード', romaji: 'manā mōdo', zh: '手機靜音禮儀模式', speech: 'マナーモード' },
+      { unit: '16 電影', jp: '下町', kana: 'したまち', romaji: 'shitamachi', zh: '老街 / 傳統庶民街區', speech: 'したまち' }
+    ];
+
+    let currentVocabFilter = 'all';
+
+    function getChapterVocabGroup(code) {
+      const num = parseFloat(code);
+      if (num < 9) return 'part1';
+      if (num >= 10 && num < 14) return 'part2';
+      return 'culture';
+    }
+
+    function renderVocabSummary(filter = currentVocabFilter, searchQuery = '') {
+      currentVocabFilter = filter;
+      const listEl = document.getElementById('vocab-summary-list');
+      const totalCountEl = document.getElementById('vocab-total-count');
+      const extraEl = document.getElementById('vocab-extra-list');
+      if (!listEl) return;
+
+      const chaptersWithVocab = courseChapters.filter(ch => ch.vocab && ch.vocab.length > 0);
+      if (totalCountEl) {
+        const totalWords = chaptersWithVocab.reduce((sum, ch) => sum + ch.vocab.length, 0);
+        totalCountEl.textContent = totalWords;
+      }
+
+      // Update active tab styles
+      document.querySelectorAll('.vocab-tab-btn').forEach(btn => {
+        if (btn.dataset.vfilter === filter) {
+          btn.classList.add('bg-amber-500', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-stone-100', 'text-stone-700');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-stone-100', 'text-stone-700');
+        }
+      });
+
+      const q = (searchQuery || document.getElementById('vocab-summary-search')?.value || '').toLowerCase().trim();
+
+      const filteredGroups = chaptersWithVocab
+        .filter(ch => filter === 'all' || getChapterVocabGroup(ch.code) === filter)
+        .map(ch => {
+          const matchedVocab = !q ? ch.vocab : ch.vocab.filter(v =>
+            v.jp.toLowerCase().includes(q) ||
+            v.kana.toLowerCase().includes(q) ||
+            v.romaji.toLowerCase().includes(q) ||
+            v.zh.toLowerCase().includes(q) ||
+            ch.title.toLowerCase().includes(q) ||
+            ch.code.toLowerCase().includes(q)
+          );
+          return { chapter: ch, vocab: matchedVocab };
+        })
+        .filter(g => g.vocab.length > 0);
+
+      if (filteredGroups.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center bg-stone-50 rounded-2xl border border-stone-200 text-stone-500 text-sm">
+            找不到符合「<strong class="text-stone-700">${q}</strong>」的單字，請嘗試其他關鍵字或切換篩選分類。
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = filteredGroups.map(({ chapter, vocab }) => `
+          <div class="bg-stone-50/80 rounded-2xl p-4 sm:p-5 border border-stone-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/80 pb-2.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white font-bold text-xs sm:text-sm">${chapter.code}</span>
+                <span class="font-bold text-stone-900 text-sm sm:text-base">${chapter.title}</span>
+                <span class="text-xs text-stone-400 font-medium">（${vocab.length} 詞）</span>
+              </div>
+              <button onclick="scrollToSection('${chapter.id}')" class="touch-btn px-2.5 py-1 rounded-xl bg-white hover:bg-amber-50 text-stone-600 hover:text-amber-700 border border-stone-200 text-xs font-bold transition flex items-center gap-1 shrink-0">
+                <span>前往單元</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              ${vocab.map(v => {
+                const note = VOCAB_NOTES_MAP[v.jp];
+                return `
+                  <div class="bg-white p-3 rounded-2xl border border-stone-200 flex flex-col justify-between gap-2 hover:border-amber-300 transition shadow-2xs">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="text-xs text-rose-600 font-jp font-bold break-words">${v.kana}</div>
+                      <div class="font-bold text-stone-900 font-jp text-base leading-snug break-words">${v.jp}</div>
+                      <div class="text-xs text-stone-400 font-mono break-words">${v.romaji}</div>
+                      <div class="text-xs sm:text-sm text-stone-700 font-medium pt-0.5 break-words">${v.zh}</div>
+                      ${note ? `<div class="mt-1.5 text-[11px] leading-snug text-amber-900 bg-amber-50 px-2 py-1 rounded-lg border border-amber-200/80 break-words">${note}</div>` : ''}
+                    </div>
+                    <button onclick="speakText('${v.speech || v.jp}')" class="touch-btn w-full py-1.5 bg-stone-50 hover:bg-amber-50 text-amber-700 border border-stone-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 active:bg-amber-100">
+                      <i class="fa-solid fa-volume-high text-xs"></i> 發音
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (extraEl && extraEl.children.length === 0) {
+        extraEl.innerHTML = EXTRA_VOCAB_SUPPLEMENTS.map(v => `
+          <div class="bg-amber-50/40 p-3 rounded-xl border border-amber-200/70 flex flex-col justify-between gap-2">
+            <div class="min-w-0 space-y-0.5">
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">${v.unit}</span>
+              <div class="text-xs text-rose-600 font-jp font-bold break-words pt-0.5">${v.kana}</div>
+              <div class="font-bold text-stone-900 font-jp text-sm sm:text-base break-words">${v.jp}</div>
+              <div class="text-xs text-stone-600 break-words">${v.zh}</div>
+            </div>
+            <button onclick="speakText('${v.speech || v.jp}')" class="touch-btn w-full py-1 bg-white hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1">
+              <i class="fa-solid fa-volume-high text-xs"></i> 發音
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
     // 全局發音校正字典：避免瀏覽器 TTS 誤讀地名、複合詞與特定漢字
     const PRONUNCIATION_MAP = {
       '飲み歩く': 'のみあるく',
@@ -4614,7 +4853,18 @@
       '定番': 'ていばん',
       'よいお年を': 'よいおとしを',
       '豚汁': 'ぶたじる',
-      '紅生姜': 'べにしょうが'
+      '紅生姜': 'べにしょうが',
+      '出汁': 'だし',
+      '手羽先': 'てばさき',
+      '白身魚': 'しろみざかな',
+      '散策します': 'さんさくします',
+      '手水舎': 'てみずしゃ',
+      'お賽銭': 'おさいせん',
+      '厄除け': 'やくよけ',
+      '素泊まり': 'すどまり',
+      '栓抜き': 'せんぬき',
+      '日焼け止め': 'ひやけどめ',
+      '訳あり商品': 'わけありしょうひん'
     };
 
     function getAccurateJapanese(text) {
@@ -5769,27 +6019,41 @@
                   <div class="text-xs sm:text-sm text-stone-600 leading-relaxed pl-1">${pt.content}</div>
                 </div>
               `).join('') : `
-                <div class="bg-white/95 rounded-2xl p-3.5 sm:p-4 border border-amber-100 shadow-2xs text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  ${chapter.trivia.content}
+                <div class="bg-white/95 rounded-2xl p-3.5 sm:p-4 border border-amber-100/90 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  ${chapter.trivia.content || ''}
                 </div>
               `}
             </div>
           </div>
 
-          <!-- 8. Self Practice Section -->
+          <!-- 8. Section 8 Interactive Quiz -->
           ${quizHtml}
         `;
 
         container.appendChild(chapterSection);
       });
 
-      // Add Grammar Summary option to Quick Jump select & render Grammar Summary cards
+      // Add Vocab Summary & Grammar Summary options to Quick Jump select & render both summaries
+      const vocabOpt = document.createElement('option');
+      vocabOpt.value = 'vocab-summary-section';
+      vocabOpt.textContent = '常用單字（1～16 全部常用單字總整理）';
+      jumpSelect.appendChild(vocabOpt);
+
       const grammarOpt = document.createElement('option');
       grammarOpt.value = 'grammar-summary-section';
       grammarOpt.textContent = '文法要點（1～16 全部核心句型總整理）';
       jumpSelect.appendChild(grammarOpt);
 
+      renderVocabSummary('all');
       renderGrammarSummary('all');
+
+      // Vocab summary search listener
+      const vocabSearchInput = document.getElementById('vocab-summary-search');
+      if (vocabSearchInput) {
+        vocabSearchInput.addEventListener('input', (e) => {
+          renderVocabSummary(currentVocabFilter, e.target.value);
+        });
+      }
 
       // Quick Jump select change event
       jumpSelect.addEventListener('change', (e) => {
