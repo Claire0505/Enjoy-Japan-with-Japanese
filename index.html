@@ -148,10 +148,10 @@
           <!-- Dynamically populated with pills -->
         </div>
 
-        <!-- Right: Fast shortcut to homework -->
-        <button onclick="scrollToSection('homework-section')" class="touch-btn shrink-0 text-xs px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 flex items-center gap-1 transition" title="前往作業檢測">
-          <i class="fa-solid fa-file-pen text-rose-600"></i>
-          <span class="hidden md:inline">作業測驗</span>
+        <!-- Right: Grammar Summary Quick Button -->
+        <button onclick="scrollToSection('grammar-summary-section')" class="touch-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition whitespace-nowrap" title="前往 1～16 單元文法要點總整理">
+          <i class="fa-solid fa-book-open text-xs"></i>
+          <span>文法要點</span>
         </button>
       </div>
     </div>
@@ -183,9 +183,11 @@
         <!-- Javascript will inject chapter navigation items -->
       </nav>
 
-      <div class="p-3 bg-stone-50 border-t border-stone-100 text-center">
-        <button onclick="scrollToSection('homework-section')" class="w-full touch-btn py-2.5 px-3 text-xs sm:text-sm bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white font-bold rounded-2xl transition shadow-sm flex items-center justify-center gap-2">
-          <i class="fa-solid fa-file-pen"></i> 第一次課堂線上自我檢測
+      <!-- Sidebar Bottom Grammar Quick Button -->
+      <div class="p-3 border-t border-stone-100 bg-stone-50">
+        <button onclick="scrollToSection('grammar-summary-section'); document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden');" class="touch-btn w-full py-2.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+          <i class="fa-solid fa-book-open"></i>
+          <span>文法要點（1～16 總整理）</span>
         </button>
       </div>
     </aside>
@@ -227,15 +229,15 @@
         <!-- Rendered by JavaScript -->
       </div>
 
-      <!-- Homework section -->
-      <section id="homework-section" class="bg-white rounded-3xl p-5 sm:p-8 border border-rose-200 shadow-md">
+      <!-- Homework section (dynamically moved right after ch-9-0 by renderApp) -->
+      <section id="homework-section" class="chapter-section bg-white rounded-3xl p-5 sm:p-8 border border-rose-200 shadow-md scroll-mt-32">
         <div class="flex items-center gap-3.5 border-b border-stone-200 pb-4 mb-6">
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xl shrink-0">
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
           <div>
             <h3 class="text-lg sm:text-2xl font-bold text-stone-900">「輕鬆用日語玩日本」第一次作業自我檢測</h3>
-            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">出題範圍：第 1～8 講 核心內容，含平假名讀音、口袋清單、會話選擇10題、生存應答與文化分享</p>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">出題範圍：第 1～8 講 核心內容，含平假名讀音、口袋清單、會話選擇10題與生存應答</p>
           </div>
         </div>
 
@@ -736,16 +738,88 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Part 5: Culture Essay Prompt -->
-          <div class="p-4 sm:p-5 bg-rose-50/60 rounded-2xl border border-rose-200">
-            <h4 class="font-bold text-rose-900 text-base sm:text-lg mb-2 flex items-center gap-2">
-              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-rose-600 text-white text-xs sm:text-sm inline-flex items-center justify-center shrink-0">五</span>
-              旅遊豆知識圖文與文化分享（20% 寫作題導引）
-            </h4>
-            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-              在媒體教材的「旅遊豆知識」中（如：初夢吉祥話一富士二鷹三茄子、精算機操作技巧、JR Pass 活用、居酒屋「とりあえずビール」與お通し、炸串燒「二度付け禁止」等），哪一個內容讓您印象最深刻？請說明理由並結合您過去的日本旅遊趣事，或未來最想體驗的日本文化進行分享（需達 300 字以上；非常歡迎隨文附上旅遊舊照或隨手小插圖分享！）。
-            </p>
+      <!-- Grammar Summary Section: All Units 1~16 Core Patterns -->
+      <section id="grammar-summary-section" class="chapter-section bg-white rounded-3xl p-5 sm:p-8 border border-rose-200 shadow-md scroll-mt-32 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-400 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <span class="inline-block text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full mb-1">全學期精華總複習</span>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900">1～16 單元文法要點（核心句型）總整理</h3>
+              <p class="text-xs sm:text-sm text-stone-500 mt-1">完整統整第 1.1 至第 16 單元核心句型、接續法則、易錯補充說明與發音例句，點擊單元徽章可快速跳回原課文。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="grammar-filter-tabs" class="flex flex-wrap gap-2">
+          <button onclick="renderGrammarSummary('all')" data-filter="all" class="grammar-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-500 text-white shadow-sm transition">
+            全部單元（27 項）
+          </button>
+          <button onclick="renderGrammarSummary('part1')" data-filter="part1" class="grammar-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-rose-50 hover:text-rose-700 transition">
+            前半學期（1.1～8.2）
+          </button>
+          <button onclick="renderGrammarSummary('part2')" data-filter="part2" class="grammar-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-rose-50 hover:text-rose-700 transition">
+            後半學期（10.1～13.2）
+          </button>
+          <button onclick="renderGrammarSummary('culture')" data-filter="culture" class="grammar-tab-btn touch-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 text-stone-700 hover:bg-rose-50 hover:text-rose-700 transition">
+            文化專題補充（14～16）
+          </button>
+        </div>
+
+        <!-- Grammar Cards List -->
+        <div id="grammar-summary-list" class="space-y-4">
+          <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Quick Comparison Box for Easily Confused Grammar -->
+        <div class="bg-gradient-to-br from-amber-50/70 via-white to-rose-50/50 rounded-3xl p-4 sm:p-6 border border-amber-200 space-y-4">
+          <div class="flex items-center gap-2 border-b border-amber-200/80 pb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </span>
+            <h4 class="font-bold text-stone-900 text-base sm:text-lg">易混淆文法快速對照表（考前必看）</h4>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base leading-relaxed">
+            <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs space-y-1.5">
+              <div class="font-bold text-rose-700">1. 請求與索取語氣比較（1.1 / 2.1 / 5.2）</div>
+              <ul class="text-stone-700 text-sm space-y-1">
+                <li>• <strong class="font-jp">～をください</strong>：日常點餐、購物直接索取（請給我…）。</li>
+                <li>• <strong class="font-jp">～をお願いします</strong>：櫃檯辦理、正式委託（麻煩請…）。</li>
+                <li>• <strong class="font-jp">～ていただけますか</strong>：請對方協助做某動作，最禮貌委婉。</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs space-y-1.5">
+              <div class="font-bold text-rose-700">2. 願望 vs 嘗試願望（4.1 / 7.1 / 11.1）</div>
+              <ul class="text-stone-700 text-sm space-y-1">
+                <li>• <strong class="font-jp">～たいです</strong>：單純表達強烈意願（想吃、想買）。</li>
+                <li>• <strong class="font-jp">～てみます</strong>：實際去嘗試看看（試吃、試穿）。</li>
+                <li>• <strong class="font-jp">～てみたいです</strong>：帶有好奇心想體驗（想吃吃看）。</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs space-y-1.5">
+              <div class="font-bold text-rose-700">3. 存在動詞與喜好助詞（3.2 / 10.2）</div>
+              <ul class="text-stone-700 text-sm space-y-1">
+                <li>• <strong class="font-jp">があります</strong>：無生命事物、設施、時間；人與動物用 <strong class="font-jp">がいます</strong>。</li>
+                <li>• <strong class="font-jp">が好き / 嫌いです</strong>：對象前接助詞 <strong class="text-rose-600">が</strong>（非 を），委婉拒絕可用 <strong class="font-jp">好きじゃありません / 苦手です</strong>。</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-2xs space-y-1.5">
+              <div class="font-bold text-rose-700">4. 形容詞陷阱與動詞て形例外（12.1 / 12.2）</div>
+              <ul class="text-stone-700 text-sm space-y-1">
+                <li>• 外表像い形容詞的<strong>な形容詞</strong>：<strong class="font-jp text-rose-600">きれい、有名、嫌い</strong>（接名詞加 な，並列加 で）。</li>
+                <li>• 重要不規則例外：<strong class="font-jp">いい → よくて / よさそうです</strong>；<strong class="font-jp">行きます → 行って</strong>。</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -1902,16 +1976,6 @@
           { jp: "串カツ", kana: "くしかつ", romaji: "kushikatsu", zh: "炸串燒", speech: "くしかつ" },
           { jp: "地下鉄", kana: "ちかてつ", romaji: "chikatetsu", zh: "地鐵", speech: "ちかてつ" },
           { jp: "グリコ看板", kana: "グリコかんばん", romaji: "guriko kamban", zh: "固力果看板", speech: "グリコかんばん" }
-        ],
-        vocab: [
-          { jp: "薬局", kana: "やっきょく", romaji: "yakkyoku", zh: "藥局" },
-          { jp: "大阪城", kana: "おおさかじょう", romaji: "ōsakajō", zh: "大阪城" },
-          { jp: "たこ焼き", kana: "たこやき", romaji: "takoyaki", zh: "章魚燒" },
-          { jp: "観光スポット", kana: "かんこうスポット", romaji: "kankō supotto", zh: "觀光景點" },
-          { jp: "お好み焼き", kana: "おこのみやき", romaji: "okonomiyaki", zh: "大阪燒" },
-          { jp: "串カツ", kana: "くしかつ", romaji: "kushikatsu", zh: "炸串燒" },
-          { jp: "地下鉄", kana: "ちかてつ", romaji: "chikatetsu", zh: "地鐵" },
-          { jp: "グリコ看板", kana: "グリコかんばん", romaji: "guriko kamban", zh: "固力果看板" }
         ],
         phrases: [
           { scene: "現炸要求", jp: "揚げたてをお願いします。", ruby: "<ruby>揚<rt>あ</rt></ruby>げたてをお<ruby>願<rt>ねが</rt></ruby>いします。", romaji: "Agetate o onegai shimasu.", zh: "請給我現炸的。" },
@@ -4082,28 +4146,480 @@
 
     const speechRateSelect = document.getElementById('tts-rate');
 
-    // Pronunciation correction dictionary for ambiguous kanji readings
+    // Complete 1~16 Units Grammar Summary Data (with supplementary notes for units 14~16 and key nuances)
+    const grammarSummaryData = [
+      {
+        group: "part1",
+        chapterId: "ch-1-1",
+        code: "1.1",
+        unit: "空港",
+        pattern: "[名詞] + をお願いします",
+        romaji: "o onegai shimasu",
+        rule: "名詞 ＋ を ＋ お願いします（口語常省略「を」）",
+        meaning: "提出正式且禮貌的委託、辦理手續或索取物品，意為「麻煩請給我～／麻煩請幫我辦理～」。",
+        note: "補充：在飯店、機場、餐廳櫃檯最百搭的萬用敬語；遞交護照或物品給對方時搭配「どうぞ（請）」。",
+        exampleJp: "チェックインをお願いします。",
+        exampleRuby: "チェックインをお<ruby>願<rt>ねが</rt></ruby>いします。",
+        exampleZh: "麻煩請幫我辦理登機報到。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-1-2",
+        code: "1.2",
+        unit: "電車",
+        pattern: "[名詞] + はどこですか",
+        romaji: "wa doko desu ka",
+        rule: "詢問目標名詞 ＋ はどこですか",
+        meaning: "詢問特定地點、設施或物品所在的位置，意為「請問～在哪裡？」。",
+        note: "補充：向路人或站務員開口前，先加上「すみません（不好意思）」會更有禮貌。回答方位常搭配「ここ／そこ／あそこ」。",
+        exampleJp: "きっぷ売り場はどこですか。",
+        exampleRuby: "きっぷ<ruby>売<rt>う</rt></ruby>り<ruby>場<rt>ば</rt></ruby>はどこですか。",
+        exampleZh: "請問售票處在哪裡？"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-2-1",
+        code: "2.1",
+        unit: "ホテル",
+        pattern: "[動詞て形] + いただけますか",
+        romaji: "te itadakemasu ka",
+        rule: "動詞て形 ＋ いただけますか",
+        meaning: "高度禮貌且委婉地請求對方提供協助，意為「能否請您幫我……呢？」。",
+        note: "補充：比「～てください」更客氣，把決定權留給對方；若想再更委婉，也可使用否定疑問「～ていただけませんか」。",
+        exampleJp: "荷物を預かっていただけますか。",
+        exampleRuby: "<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>かっていただけますか。",
+        exampleZh: "可以請您幫我保管行李嗎？"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-2-2",
+        code: "2.2",
+        unit: "苦情",
+        pattern: "[形容詞 / 動詞] + すぎます",
+        romaji: "sugimasu",
+        rule: "い形容詞去い / な形容詞去な / 動詞ます形去ます ＋ すぎます",
+        meaning: "表達某種狀態、程度或行為超過適當限度，意為「太……／過於……」。",
+        note: "補充：多帶有些許負面或困擾語感（如冷氣太強、價格太貴、吃太多）。注意「いい」要變成「よすぎます」。",
+        exampleJp: "冷房が強すぎます。",
+        exampleRuby: "<ruby>冷房<rt>れいぼう</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>すぎます。",
+        exampleZh: "冷氣太強了。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-3-1",
+        code: "3.1",
+        unit: "浅草",
+        pattern: "[動詞ます形去ます] + ながら、～",
+        romaji: "nagara",
+        rule: "附隨動作（動詞ます形去ます）＋ ながら、主要動作",
+        meaning: "表示同一主體在同一時間同時進行兩項動作，意為「一邊……，一邊……」。",
+        note: "補充：語意重心在「後半句的主要動作」（例：歩きながら話します → 重點在於說話）。不可用於兩人各自做不同事。",
+        exampleJp: "音楽を聴きながら、歩きます。",
+        exampleRuby: "<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聴<rt>き</rt></ruby>きながら、<ruby>歩<rt>ある</rt></ruby>きます。",
+        exampleZh: "一邊聽音樂一邊走路。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-3-2",
+        code: "3.2",
+        unit: "上野",
+        pattern: "[名詞] + があります",
+        romaji: "ga arimasu",
+        rule: "（場所 ＋ に）＋ 無生命名詞 ＋ があります",
+        meaning: "陳述無生命物體、店家、設施、活動或時間金錢的存在，意為「有～／存在～」。",
+        note: "補充：指明存在場所時，場所後接助詞「に」。若存在對象是有生命的人或動物，則必須改用「がいます」。",
+        exampleJp: "駅の中にトイレがあります。",
+        exampleRuby: "<ruby>駅<rt>えき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にトイレがあります。",
+        exampleZh: "車站裡面有洗手間。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-4-1",
+        code: "4.1",
+        unit: "吉祥寺",
+        pattern: "[動詞て形] + みます",
+        romaji: "te mimasu",
+        rule: "動詞て形 ＋ みます",
+        meaning: "帶著好奇或體驗的心情嘗試做某事以確認結果，意為「試著～看看」。",
+        note: "補充：邀請對方體驗時常用「ぜひ～てみてください（請務必試試看）」，如「ぜひ行ってみてください」。",
+        exampleJp: "ぜひ、行ってみてください。",
+        exampleRuby: "ぜひ、<ruby>行<rt>い</rt></ruby>ってみてください。",
+        exampleZh: "請務必前去體驗看看。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-4-2",
+        code: "4.2",
+        unit: "買い物",
+        pattern: "[動詞て形] + もいいですか",
+        romaji: "te mo ii desu ka",
+        rule: "動詞て形 ＋ もいいですか",
+        meaning: "向對方徵求行動許可，意為「請問可以……嗎？」。",
+        note: "補充：試穿動詞須區分部位——上衣外套用「着ます（着て）」、鞋襪褲裙用「履きます（履いて）」。同意時回答「はい、どうぞ／大丈夫です」。",
+        exampleJp: "これを履いてもいいですか。",
+        exampleRuby: "これを<ruby>履<rt>は</rt></ruby>いてもいいですか。",
+        exampleZh: "請問我可以試穿這雙嗎？"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-5-1",
+        code: "5.1",
+        unit: "ラーメン",
+        pattern: "[名詞1] + は + [名詞2] + です",
+        romaji: "wa ... desu",
+        rule: "主題名詞1 ＋ は（讀作 wa）＋ 名詞2 ＋ です",
+        meaning: "陳述事物的名稱、屬性、身分或招牌品項，意為「……是……」。",
+        note: "補充：否定形為「～じゃありません／ではありません」，疑問句在句尾加「か」（如：看板メニューは何ですか）。",
+        exampleJp: "看板メニューは醤油ラーメンです。",
+        exampleRuby: "<ruby>看板<rt>かんばん</rt></ruby>メニューは<ruby>醤油<rt>しょうゆ</rt></ruby>ラーメンです。",
+        exampleZh: "招牌菜是醬油拉麵。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-5-2",
+        code: "5.2",
+        unit: "寿司",
+        pattern: "[名詞] + をください",
+        romaji: "o kudasai",
+        rule: "索取物品名詞 ＋ をください",
+        meaning: "在餐廳點餐或商店購物時直接向對方索取物品，意為「請給我……」。",
+        note: "補充：若同時指定數量，量詞放在「を」之後（如：コーヒーを二つください）。",
+        exampleJp: "日本酒をください。",
+        exampleRuby: "<ruby>日本酒<rt>にほんしゅ</rt></ruby>をください。",
+        exampleZh: "請給我日本酒。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-6-1",
+        code: "6.1",
+        unit: "大阪",
+        pattern: "[目的地] + までどうやって行きますか",
+        romaji: "made dōyatte ikimasu ka",
+        rule: "目的地名詞 ＋ まで ＋ どうやって行きますか",
+        meaning: "詢問前往某目的地的具體交通方式與路線，意為「到……要怎麼去？」。",
+        note: "補充：「まで」表終點，「どうやって」表方法手段（不可與詢問原因的「どうして」混淆）；回答交通工具時用助詞「で」（例：地下鉄で）。",
+        exampleJp: "ここから道頓堀までどうやって行きますか。",
+        exampleRuby: "ここから<ruby>道頓堀<rt>どうとんぼり</rt></ruby>までどうやって<ruby>行<rt>い</rt></ruby>きますか。",
+        exampleZh: "從這裡到道頓堀怎麼去？",
+        speech: "ここから、どうとんぼりまで、どうやっていきますか。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-6-2",
+        code: "6.2",
+        unit: "たこ焼き",
+        pattern: "[名詞] + にします",
+        romaji: "ni shimasu",
+        rule: "決定選項名詞 ＋ にします",
+        meaning: "在多個選項中做出最終個人決定，意為「決定選……／我要……」。",
+        note: "補充：點餐時極為自然道地。詢問對方要選什麼則說「何にしますか」。",
+        exampleJp: "マグロとサーモンにします。",
+        exampleRuby: "マグロとサーモンにします。",
+        exampleZh: "我決定選鮪魚和鮭魚。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-7-1",
+        code: "7.1",
+        unit: "金閣寺",
+        pattern: "[動詞ます形去ます] + たいです",
+        romaji: "tai desu",
+        rule: "動詞ます形去ます ＋ たいです",
+        meaning: "表達說話者第一人稱的願望或企圖，意為「想要做……」。",
+        note: "補充：動作受詞可用「を」或「が」（用「が」更強調渴望對象）。「～たい」變化等同い形容詞（否定：～たくないです）。",
+        exampleJp: "写真をいっぱい撮りたいです。",
+        exampleRuby: "<ruby>写真<rt>しゃしん</rt></ruby>をいっぱい<ruby>撮<rt>と</rt></ruby>りたいです。",
+        exampleZh: "我想拍很多照片。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-7-2",
+        code: "7.2",
+        unit: "清水寺",
+        pattern: "お / ご + [動詞ます形 / 動作名詞] + ください",
+        romaji: "o / go ... kudasai",
+        rule: "和語動詞：お＋連用形＋ください ／ 漢語雙字名詞：ご＋名詞＋ください",
+        meaning: "以典雅溫和的尊他敬語向對方提出引導、指示或勸阻，意為「請您……」。",
+        note: "補充：景點告示常見「写真撮影はご遠慮ください（請勿拍照）」，委婉表達禁止之意。",
+        exampleJp: "静かにお参りください。",
+        exampleRuby: "<ruby>静<rt>しず</rt></ruby>かにお<ruby>参<rt>まい</rt></ruby>りください。",
+        exampleZh: "請安靜地參拜。"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-8-1",
+        code: "8.1",
+        unit: "和菓子",
+        pattern: "[名詞] + でも、～",
+        romaji: "demo",
+        rule: "代表性名詞 ＋ でも ＋ 提議句（どうですか／いかがですか／～ませんか）",
+        meaning: "輕鬆舉出一個代表性選項向對方提出軟性建議，意為「……之類的（如何？）」",
+        note: "補充：此處「でも」並非「但是」，而是讓邀約語氣更輕鬆不強迫，留給對方自由選擇空間。",
+        exampleJp: "桜餅でもいかがですか。",
+        exampleRuby: "<ruby>桜餅<rt>さくらもち</rt></ruby>でもいかがですか。",
+        exampleZh: "要不要試試櫻餅之類的呢？"
+      },
+      {
+        group: "part1",
+        chapterId: "ch-8-2",
+        code: "8.2",
+        unit: "抹茶スイーツ",
+        pattern: "[形容詞 / 動詞] + そうです",
+        romaji: "sō desu",
+        rule: "い形容詞去い / な形容詞詞幹 / 動詞ます形去ます ＋ そうです",
+        meaning: "依據眼前的視覺外觀或跡象做出直觀推測，意為「看起來好像……」。",
+        note: "補充：重要例外——「いい → よさそうです」、「ない → なさそうです」。注意不可用於已經吃進口中的感想（吃過後直接說「おいしいです」）。",
+        exampleJp: "わ～おいしそうです。",
+        exampleRuby: "わ～おいしそうです。",
+        exampleZh: "哇～看起來好好吃！"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-10-1",
+        code: "10.1",
+        unit: "静岡",
+        pattern: "[名詞] + がいいです",
+        romaji: "ga ii desu",
+        rule: "偏好選項名詞 ＋ がいいです",
+        meaning: "在多個選項中表達主觀偏好或建議，意為「選……比較好／我希望選擇……」。",
+        note: "補充：常用於選擇季節、餐點或餐廳；搭配「一番（いちばん）」可詢問最高標準（例：いつが一番きれいですか）。",
+        exampleJp: "寒い日は、温かい飲み物がいいです。",
+        exampleRuby: "<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は、<ruby>温<rt>あたた</rt></ruby>かい<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>がいいです。",
+        exampleZh: "冷天時，熱飲比較好。"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-10-2",
+        code: "10.2",
+        unit: "緑茶",
+        pattern: "[名詞] + が好き / 嫌いです",
+        romaji: "ga suki / kirai desu",
+        rule: "對象名詞 ＋ が好きです / 嫌いです（な形容詞）",
+        meaning: "表達對事物、食物或活動的喜愛與厭惡，意為「喜歡～／討厭～」。",
+        note: "補充：好惡對象前必用助詞「が」。直接說「嫌いです」語氣較強烈，委婉拒絕建議用「～が好きじゃありません」或「～はちょっと苦手です」。",
+        exampleJp: "わたしも緑茶が好きです。",
+        exampleRuby: "わたしも<ruby>緑茶<rt>りょくちゃ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+        exampleZh: "我也喜歡綠茶。"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-11-1",
+        code: "11.1",
+        unit: "ひつまぶし",
+        pattern: "[範圍名詞] + で一番 + [形容詞]",
+        romaji: "de ichiban ...",
+        rule: "範圍／群體名詞 ＋ で一番 ＋ 形容詞",
+        meaning: "在限定範圍或群體中指出最高級特徵，意為「在……之中最……」。",
+        note: "補充：範圍後接助詞「で」（例：日本で一番、クラスの中で一番）。本課另補充「食べたい（明確想吃）」與「食べてみたい（好奇想吃吃看）」之語感差異。",
+        exampleJp: "名古屋で一番有名な料理は何ですか。",
+        exampleRuby: "<ruby>名古屋<rt>なごや</rt></ruby>で<ruby>一番有名<rt>いちばんゆうめい</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。",
+        exampleZh: "名古屋最有名的料理是什麼？"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-11-2",
+        code: "11.2",
+        unit: "モーニング",
+        pattern: "[名詞1] + という + [名詞2]",
+        romaji: "to iu",
+        rule: "專有名詞／稱呼 ＋ という ＋ 普通名詞",
+        meaning: "引用名稱或向對方解釋陌生概念，意為「叫做……的……／所謂……的……」。",
+        note: "補充：口語發問時常用「って」替代「とは／というものは」，如「『モーニング』って何ですか（早餐服務是什麼？）」。",
+        exampleJp: "名古屋には「モーニング」という文化がありますよ。",
+        exampleRuby: "<ruby>名古屋<rt>なごや</rt></ruby>には「モーニング」という<ruby>文化<rt>ぶんか</rt></ruby>がありますよ。",
+        exampleZh: "名古屋有一種叫做「早餐服務」的文化喔。"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-12-1",
+        code: "12.1",
+        unit: "天ぷら",
+        pattern: "[形容詞て形] + [形容詞]",
+        romaji: "te-kei",
+        rule: "い形容詞去い＋くて ／ な形容詞＋で（例外：いい → よくて）",
+        meaning: "並列連綴兩個形容詞描述狀態或特質，意為「既……且……」。",
+        note: "補充：務必小心外表結尾像い形容詞、實為「な形容詞」的三大陷阱：きれい（きれいで）、有名（有名で）、嫌い（嫌いで）。",
+        exampleJp: "この部屋は広くて、明るいです。",
+        exampleRuby: "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>広<rt>ひろ</rt></ruby>くて、<ruby>明<rt>あか</rt></ruby>るいです。",
+        exampleZh: "這個房間既寬敞且明亮。"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-12-2",
+        code: "12.2",
+        unit: "牛丼",
+        pattern: "[動詞て形] + から、～",
+        romaji: "te kara",
+        rule: "先發生的動作（動詞て形）＋ から、後續動作",
+        meaning: "表達兩個動作的明確時間先後順序，意為「做完……之後，再……」。",
+        note: "補充：第一類動詞て形口訣：い・ち・り→って、み・び・に→んで、き→いて、ぎ→いで、し→して；最重要例外為「行きます → 行って」。",
+        exampleJp: "新聞を読んでから、コーヒーを飲みます。",
+        exampleRuby: "<ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでから、コーヒーを<ruby>飲<rt>の</rt></ruby>みます。",
+        exampleZh: "看報紙之後喝咖啡。"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-13-1",
+        code: "13.1",
+        unit: "赤福",
+        pattern: "[地點名詞] + で買えますか",
+        romaji: "de kaemasu ka",
+        rule: "地點名詞 ＋ で ＋ 買えますか（買います的可能形）",
+        meaning: "詢問在特定地點是否能買到某樣商品或伴手禮，意為「可以在……買到嗎？」。",
+        note: "補充：動作發生的場所固定使用助詞「で」；回答時同樣用「ここで買えます（在這裡可以買到）」。",
+        exampleJp: "コンビニで買えますか。",
+        exampleRuby: "コンビニで<ruby>買<rt>か</rt></ruby>えますか。",
+        exampleZh: "可以在便利商店買到嗎？"
+      },
+      {
+        group: "part2",
+        chapterId: "ch-13-2",
+        code: "13.2",
+        unit: "ショートケーキ",
+        pattern: "どんな + [名詞]",
+        romaji: "donna ...",
+        rule: "どんな ＋ 名詞",
+        meaning: "詢問事物的性質、口味、種類或氛圍特色，意為「什麼樣的……／怎麼樣的……」。",
+        note: "補充：回答「どんな」時通常會使用形容詞或特徵描述（例：ふわふわのスポンジと甘い生クリームが特徴です）。",
+        exampleJp: "この料理はどんな味ですか。",
+        exampleRuby: "この<ruby>料理<rt>りょうり</rt></ruby>はどんな<ruby>味<rt>あじ</rt></ruby>ですか。",
+        exampleZh: "這道料理是怎樣的味道？"
+      },
+      {
+        group: "culture",
+        chapterId: "ch-14-0",
+        code: "14",
+        unit: "動漫文化",
+        pattern: "～みたい / ～っぽい ＆ ～でしかない",
+        romaji: "mitai / ppoi & de shika nai",
+        rule: "名詞 ＋ みたい / っぽい ／ 名詞 ＋ （で）しかない（しか必搭否定形）",
+        meaning: "【補充】「～みたい／～っぽい」表「像……一樣／很有……的感覺」；「～しかない」表限定「只有……／只不過是……」。",
+        note: "補充：動漫日常會話高頻口語！助詞「しか」後方一定要搭配否定（ない／ありません），如「コーラしかない（只有可樂）」。",
+        exampleJp: "丸すぎるアザラシぽくない？",
+        exampleRuby: "<ruby>丸<rt>まる</rt></ruby>すぎるアザラシぽくない？",
+        exampleZh: "是不是像一隻圓滾滾的海豹啊？"
+      },
+      {
+        group: "culture",
+        chapterId: "ch-15-0",
+        code: "15",
+        unit: "日劇文化",
+        pattern: "～たり～たりしないでください ＆ ～ないようにしましょう",
+        romaji: "tari ... shinai de kudasai & nai yō ni shimashō",
+        rule: "動詞た形＋り＋動詞た形＋り＋しないでください ／ 動詞ない形＋ようにしましょう",
+        meaning: "【補充】「～たり～たりしないでください」表「請勿做……或……等事」；「～ないようにしましょう」表「我們盡量不要……吧」。",
+        note: "補充：日本公共場所與電車禮儀標語最常見句型；另可搭配「～と言います（稱為……）」介紹壽司店行話（むらさき、あがり）。",
+        exampleJp: "車内では大声で話したり騒いだりしないでください。",
+        exampleRuby: "<ruby>車内<rt>しゃない</rt></ruby>では<ruby>大声<rt>おおごえ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>したり<ruby>騒<rt>さわ</rt></ruby>いだりしないでください。",
+        exampleZh: "車廂內請勿大聲交談或喧嘩。"
+      },
+      {
+        group: "culture",
+        chapterId: "ch-16-0",
+        code: "16",
+        unit: "電影文化",
+        pattern: "[動詞辭書形] + のがいちばん ＆ よいお年をお迎えください",
+        romaji: "no ga ichiban & yoi otoshi o omukae kudasai",
+        rule: "動詞辭書形 ＋ の（名詞化）＋ がいちばん ／ お＋連用形＋ください",
+        meaning: "【補充】「～のがいちばん」將動作名詞化，表達「做……是最棒的」；「よいお年をお迎えください」為年末最高禮貌祝福語。",
+        note: "補充：動詞加上「の」即可當名詞使用（会う → 会うの＝見面這件事）。12月底向親友道別可簡稱「よいお年を！」。",
+        exampleJp: "会うのが、いちばん。",
+        exampleRuby: "<ruby>会<rt>あ</rt></ruby>うのが、いちばん。",
+        exampleZh: "見面最棒。",
+        speech: "あうのが、いちばん。"
+      }
+    ];
+
+    function renderGrammarSummary(filter = 'all') {
+      const listEl = document.getElementById('grammar-summary-list');
+      if (!listEl) return;
+
+      // Update active tab styles
+      document.querySelectorAll('.grammar-tab-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-rose-500', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-stone-100', 'text-stone-700');
+        } else {
+          btn.classList.remove('bg-rose-500', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-stone-100', 'text-stone-700');
+        }
+      });
+
+      const filtered = filter === 'all'
+        ? grammarSummaryData
+        : grammarSummaryData.filter(item => item.group === filter);
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="bg-stone-50/80 rounded-2xl p-4 sm:p-5 border border-stone-200 hover:border-rose-300 transition shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/80 pb-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold text-xs sm:text-sm">${item.code} ${item.unit}</span>
+              <span class="font-bold text-rose-700 font-jp text-base sm:text-lg break-words">${item.pattern}</span>
+            </div>
+            <button onclick="scrollToSection('${item.chapterId}')" class="touch-btn px-2.5 py-1 rounded-xl bg-white hover:bg-rose-50 text-stone-600 hover:text-rose-600 border border-stone-200 text-xs font-bold transition flex items-center gap-1 shrink-0">
+              <span>前往單元</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </button>
+          </div>
+
+          <div class="space-y-2 text-sm sm:text-base text-stone-700 leading-relaxed">
+            <div class="flex items-start gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm shrink-0 mt-0.5">接續</span>
+              <span class="font-jp font-medium text-stone-800 break-words">${item.rule}</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold text-xs sm:text-sm shrink-0 mt-0.5">意涵</span>
+              <span class="break-words">${item.meaning}</span>
+            </div>
+            <div class="flex items-start gap-2 bg-white/90 p-2.5 sm:p-3 rounded-xl border border-stone-200/80">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm shrink-0 mt-0.5">補充</span>
+              <span class="text-stone-600 break-words">${item.note}</span>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 sm:p-3.5 rounded-xl border border-rose-100 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="font-jp font-bold text-stone-900 text-sm sm:text-base leading-snug break-words">${item.exampleRuby}</div>
+              <div class="text-xs sm:text-sm text-stone-500 mt-0.5 break-words">${item.exampleZh}</div>
+            </div>
+            <button onclick="speakText('${item.speech || item.exampleJp}')" class="touch-btn p-2.5 text-rose-600 hover:bg-rose-50 active:bg-rose-100 rounded-xl transition shrink-0" title="例句發音">
+              <i class="fa-solid fa-volume-high text-sm sm:text-base"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 全局發音校正字典：避免瀏覽器 TTS 誤讀地名、複合詞與特定漢字
     const PRONUNCIATION_MAP = {
       '飲み歩く': 'のみあるく',
       '商店街': 'しょうてんがい',
-      '豚骨・味噌': 'とんこつ、みそ',
       '豚骨': 'とんこつ',
+      '味噌': 'みそ',
       '道頓堀': 'どうとんぼり',
       '大阪城': 'おおさかじょう',
       '清水寺': 'きよみずでら',
-      '化粧品・化粧水': 'けしょうひん、けしょうすい',
+      '化粧品': 'けしょうひん',
       '化粧水': 'けしょうすい',
       '眞心': 'まごころ',
       '真心': 'まごころ',
-      '赤心慶福': 'せきしんけいふく'
+      '赤心慶福': 'せきしんけいふく',
+      '土足厳禁': 'どそくげんきん',
+      '土足禁止': 'どそくきんし',
+      '万年筆': 'まんねんひつ',
+      '嘘': 'うそ',
+      '出花': 'でばな',
+      '勘違い': 'かんちがい',
+      '郷に入っては郷に従え': 'ごうにいってはごうにしたがえ',
+      '席を譲る': 'せきをゆずる',
+      '定番': 'ていばん',
+      'よいお年を': 'よいおとしを'
     };
 
     function getAccurateJapanese(text) {
       if (!text) return '';
-      let processed = text;
-      // Exact or sub-phrase replacements
-      for (const [key, val] of Object.entries(PRONUNCIATION_MAP)) {
-        processed = processed.split(key).join(val);
+      let processed = String(text);
+      for (const [kanji, kana] of Object.entries(PRONUNCIATION_MAP)) {
+        processed = processed.split(kanji).join(kana);
       }
       return processed;
     }
@@ -4293,6 +4809,7 @@
       const sidebarNav = document.getElementById('chapter-list');
       const jumpSelect = document.getElementById('quick-jump-select');
       const pillsContainer = document.getElementById('scrollable-pills');
+      const hwSection = document.getElementById('homework-section');
 
       container.innerHTML = '';
       sidebarNav.innerHTML = '';
@@ -4984,6 +5501,40 @@
             </div>
           `;
           container.appendChild(chapterSection);
+
+          // 將「作業測驗」緊接在「9. 學習成果彙整」單元下方，並同步加入目錄、下拉選單與膠囊列
+          if (hwSection) {
+            container.appendChild(hwSection);
+
+            const hwOpt = document.createElement('option');
+            hwOpt.value = 'homework-section';
+            hwOpt.textContent = '作業測驗（第 1～8 講自我檢測）';
+            jumpSelect.appendChild(hwOpt);
+
+            const hwPill = document.createElement('button');
+            hwPill.className = 'pill-homework-section touch-btn shrink-0 text-xs px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 hover:text-rose-700 text-rose-700 font-bold transition border border-rose-200 whitespace-nowrap flex items-center gap-1';
+            hwPill.innerHTML = '<i class="fa-solid fa-file-pen text-[11px]"></i> <span>作業測驗</span>';
+            hwPill.onclick = () => scrollToSection('homework-section');
+            pillsContainer.appendChild(hwPill);
+
+            const hwNavItem = document.createElement('a');
+            hwNavItem.href = '#homework-section';
+            hwNavItem.className = 'homework-nav-link flex items-center justify-between p-3 rounded-2xl bg-rose-50/70 hover:bg-rose-100/80 active:bg-rose-100 transition group border border-rose-100';
+            hwNavItem.innerHTML = `
+              <div class="truncate">
+                <span class="text-xs font-bold text-white bg-rose-500 px-2 py-0.5 rounded-lg mr-1.5"><i class="fa-solid fa-file-pen text-[10px]"></i></span>
+                <span class="text-rose-800 font-bold">作業測驗（第 1～8 講）</span>
+              </div>
+              <i class="fa-solid fa-chevron-right text-rose-400 text-xs group-hover:translate-x-0.5 transition"></i>
+            `;
+            hwNavItem.addEventListener('click', (e) => {
+              e.preventDefault();
+              scrollToSection('homework-section');
+              document.getElementById('sidebar').classList.add('-translate-x-full');
+              document.getElementById('sidebar-backdrop').classList.add('hidden');
+            });
+            sidebarNav.appendChild(hwNavItem);
+          }
           return;
         }
 
@@ -5229,6 +5780,14 @@
 
         container.appendChild(chapterSection);
       });
+
+      // Add Grammar Summary option to Quick Jump select & render Grammar Summary cards
+      const grammarOpt = document.createElement('option');
+      grammarOpt.value = 'grammar-summary-section';
+      grammarOpt.textContent = '文法要點（1～16 全部核心句型總整理）';
+      jumpSelect.appendChild(grammarOpt);
+
+      renderGrammarSummary('all');
 
       // Quick Jump select change event
       jumpSelect.addEventListener('change', (e) => {
