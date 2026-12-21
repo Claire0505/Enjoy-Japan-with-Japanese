@@ -751,6 +751,75 @@
         </div>
       </section>
 
+      <!-- Random 25-Question Quiz Section: Units 10.1 ~ 16 -->
+      <section id="quiz-10-16-section" class="chapter-section bg-white rounded-3xl p-5 sm:p-8 border border-emerald-200 shadow-md scroll-mt-32 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+              <i class="fa-solid fa-shuffle"></i>
+            </div>
+            <div>
+              <span class="inline-block text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full mb-1">後半學期綜合模擬測驗</span>
+              <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900">第 10～16 自我練習測驗</h3>
+              <p class="text-xs sm:text-sm text-stone-500 mt-1">從第 10.1～16 單元「8. 自我練習題」題庫（共 <span id="rq-pool-size" class="font-bold text-emerald-700">110</span> 題）中每次隨機抽選 25 題，點擊選項即時批改與解析。</p>
+            </div>
+          </div>
+
+          <button onclick="reshuffleRandomQuiz10To16(true)" class="touch-btn self-start md:self-auto px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-bold flex items-center gap-2 shadow-sm transition shrink-0">
+            <i class="fa-solid fa-rotate"></i>
+            <span>重新抽題</span>
+          </button>
+        </div>
+
+        <!-- Live Score & Progress Bar -->
+        <div class="bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-bold text-stone-700">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check text-emerald-600"></i>
+              作答進度：<span id="rq-progress" class="text-emerald-700 font-mono">0 / 25</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i>
+              答對題數：<span id="rq-correct" class="text-emerald-700 font-mono">0</span> 題
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-award text-amber-500"></i>
+              目前得分：<span id="rq-score" class="text-rose-600 font-mono text-base">0</span> 分
+            </span>
+          </div>
+          <div class="w-full sm:w-44 bg-white rounded-full h-2.5 border border-emerald-200 overflow-hidden shrink-0">
+            <div id="rq-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Completion Banner (Shown when all 25 questions are answered) -->
+        <div id="rq-complete-banner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-500 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-base sm:text-lg flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-amber-300"></i>
+              <span>測驗完成！最終成績：<span id="rq-final-score" class="underline decoration-amber-300">0</span> 分</span>
+            </div>
+            <p id="rq-final-comment" class="text-xs sm:text-sm text-emerald-50"></p>
+          </div>
+          <button onclick="reshuffleRandomQuiz10To16(true)" class="touch-btn self-start sm:self-auto px-4 py-2 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-sm transition shrink-0 flex items-center gap-1.5">
+            <i class="fa-solid fa-shuffle"></i> 再測一次（重新抽題）
+          </button>
+        </div>
+
+        <!-- 25 Random Questions Container -->
+        <div id="rq-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Bottom Reshuffle Button -->
+        <div class="flex justify-center pt-2">
+          <button onclick="reshuffleRandomQuiz10To16(true)" class="touch-btn px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm sm:text-base font-bold flex items-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>重新抽題（再隨機抽出 25 題）</span>
+          </button>
+        </div>
+      </section>
+
       <!-- Vocabulary Summary Section: All Units 1~16 Core Vocabulary -->
       <section id="vocab-summary-section" class="chapter-section bg-white rounded-3xl p-5 sm:p-8 border border-amber-200 shadow-md scroll-mt-32 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
@@ -4864,7 +4933,19 @@
       '素泊まり': 'すどまり',
       '栓抜き': 'せんぬき',
       '日焼け止め': 'ひやけどめ',
-      '訳あり商品': 'わけありしょうひん'
+      '訳あり商品': 'わけありしょうひん',
+      '日持ち': 'ひもち',
+      '赤富士': 'あかふじ',
+      '茶畑': 'ちゃばたけ',
+      '味噌汁': 'みそしる',
+      '喫茶店': 'きっさてん',
+      '揚げ物': 'あげもの',
+      '並盛': 'なみもり',
+      '生卵': 'なまたまご',
+      '紙袋': 'かみぶくろ',
+      '話題': 'わだい',
+      '丸い': 'まるい',
+      '下町': 'したまち'
     };
 
     function getAccurateJapanese(text) {
@@ -5033,6 +5114,48 @@
       document.getElementById('sidebar-backdrop').classList.remove('hidden');
     }
 
+    // Extract clean Japanese speech text from a highlighted explanation token
+    function extractSpeechFromToken(raw) {
+      let text = String(raw).replace(/^[「『]|[」』]$/g, '').trim();
+      // If ending with pure kana furigana in parentheses (e.g. 空港（くうこう）), speak the kana directly
+      const kanaEndMatch = text.match(/（([ぁ-んァ-ヶー・\s]+)）$/);
+      if (kanaEndMatch && kanaEndMatch[1]) {
+        const beforeParen = text.slice(0, text.lastIndexOf('（')).trim();
+        if (beforeParen.length <= 10 && !/[。、！？]/.test(beforeParen)) {
+          return kanaEndMatch[1].trim();
+        }
+      }
+      // Strip parenthesized translations, romaji, or notes
+      text = text.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '');
+      // Strip grammar slot placeholders like [名詞]
+      text = text.replace(/\[[^\]]*\]/g, '');
+      // Convert arrows/plus/slashes to brief pauses
+      text = text.replace(/[➔→＋+／/]/g, '、');
+      // Remove tildes, ellipses, and whitespace
+      text = text.replace(/[～〜…・\s]/g, '');
+      return text.trim();
+    }
+
+    // Auto-highlight Japanese words & phrases inside quiz explanations as clickable blue audio pills
+    function formatExplainWithAudio(explainText) {
+      if (!explainText) return '';
+      const escaped = String(explainText)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      const tokenRegex = /(「[^」]*[\u3040-\u309F\u30A0-\u30FF][^」]*」)|([一-龥々]{1,6}（[ぁ-んァ-ヶー]+）)|([\u3040-\u309F\u30A0-\u30FFー]{2,})/g;
+
+      return escaped.replace(tokenRegex, (match) => {
+        const speech = extractSpeechFromToken(match);
+        if (!speech || !/[\u3040-\u309F\u30A0-\u30FF一-龥]/.test(speech)) {
+          return match;
+        }
+        const safeSpeech = speech.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `<button type="button" onclick="speakText('${safeSpeech}')" class="inline-flex items-center gap-1 px-2 py-0.5 mx-0.5 my-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 text-indigo-700 border border-indigo-200/90 font-jp font-bold text-xs sm:text-sm transition align-baseline cursor-pointer shadow-2xs" title="點擊聆聽發音"><span>${match}</span><i class="fa-solid fa-volume-high text-[10px] text-indigo-500 shrink-0"></i></button>`;
+      });
+    }
+
     // Function to handle interactive quiz selection
     function handleQuizOption(chapterId, qIndex, optionIndex, correctAns) {
       const container = document.getElementById(`quiz-${chapterId}-${qIndex}`);
@@ -5040,6 +5163,8 @@
 
       const buttons = container.querySelectorAll('.quiz-option-btn');
       const resultBox = document.getElementById(`explain-${chapterId}-${qIndex}`);
+      const statusEl = document.getElementById(`explain-status-${chapterId}-${qIndex}`);
+      const isCorrect = optionIndex === correctAns;
 
       buttons.forEach((btn, idx) => {
         btn.classList.remove('bg-rose-500', 'text-white', 'border-rose-600', 'bg-emerald-600', 'border-emerald-700', 'bg-stone-100');
@@ -5052,7 +5177,215 @@
       });
 
       if (resultBox) {
-        resultBox.classList.remove('hidden');
+        resultBox.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-200', 'bg-rose-50/80', 'border-rose-200');
+        if (isCorrect) {
+          resultBox.classList.add('bg-emerald-50/80', 'border-emerald-200');
+        } else {
+          resultBox.classList.add('bg-rose-50/80', 'border-rose-200');
+        }
+      }
+
+      if (statusEl) {
+        const correctLabel = statusEl.dataset.answer || '';
+        if (isCorrect) {
+          statusEl.className = 'font-bold text-emerald-700 text-sm sm:text-base flex items-center gap-1.5';
+          statusEl.innerHTML = `<i class="fa-regular fa-circle-check text-emerald-600"></i> <span>回答正確！</span>`;
+        } else {
+          statusEl.className = 'font-bold text-rose-700 text-sm sm:text-base flex items-center gap-1.5 flex-wrap';
+          statusEl.innerHTML = `<i class="fa-regular fa-circle-xmark text-rose-600"></i> <span>回答錯誤！正確答案：${correctLabel}</span>`;
+        }
+      }
+    }
+
+    // State & helpers for Units 10~16 Random 25-Question Quiz
+    let randomQuiz10To16Questions = [];
+    let randomQuiz10To16Answered = {};
+
+    function buildQuiz10To16Pool() {
+      const pool = [];
+      courseChapters.forEach(ch => {
+        const codeNum = parseFloat(ch.code);
+        if (!Number.isNaN(codeNum) && codeNum >= 10 && Array.isArray(ch.quiz) && ch.quiz.length > 0) {
+          const unitName = ch.title.split('（')[0];
+          ch.quiz.forEach(item => {
+            pool.push({
+              unitCode: ch.code,
+              unitName,
+              q: item.q.replace(/^\d+[.\s、]+/, ''),
+              options: item.options,
+              ans: item.ans,
+              explain: item.explain
+            });
+          });
+        }
+      });
+      return pool;
+    }
+
+    function fisherYatesShuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateRandomQuizScoreUI() {
+      const total = randomQuiz10To16Questions.length;
+      const answeredValues = Object.values(randomQuiz10To16Answered);
+      const answeredCount = answeredValues.length;
+      const correctCount = answeredValues.filter(Boolean).length;
+      const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const progressPct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      const progressEl = document.getElementById('rq-progress');
+      const correctEl = document.getElementById('rq-correct');
+      const scoreEl = document.getElementById('rq-score');
+      const barEl = document.getElementById('rq-progress-bar');
+      const bannerEl = document.getElementById('rq-complete-banner');
+      const finalScoreEl = document.getElementById('rq-final-score');
+      const finalCommentEl = document.getElementById('rq-final-comment');
+
+      if (progressEl) progressEl.textContent = `${answeredCount} / ${total}`;
+      if (correctEl) correctEl.textContent = correctCount;
+      if (scoreEl) scoreEl.textContent = score;
+      if (barEl) barEl.style.width = `${progressPct}%`;
+
+      if (bannerEl) {
+        if (total > 0 && answeredCount === total) {
+          bannerEl.classList.remove('hidden');
+          if (finalScoreEl) finalScoreEl.textContent = score;
+          if (finalCommentEl) {
+            if (score >= 90) {
+              finalCommentEl.textContent = '太厲害了！您對第 10～16 單元的單字、文法與日本文化已掌握得非常純熟！';
+            } else if (score >= 70) {
+              finalCommentEl.textContent = '表現很不錯！可以點擊錯題解析中的藍底日語詞彙複習發音與重點，再挑戰滿分！';
+            } else {
+              finalCommentEl.textContent = '加油！建議複習答錯單元的文法與單字，點擊「再測一次」重新抽題練習！';
+            }
+          }
+        } else {
+          bannerEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function handleRandomQuizOption(qIdx, optIdx) {
+      if (Object.prototype.hasOwnProperty.call(randomQuiz10To16Answered, qIdx)) {
+        return; // Already answered; prevent double counting
+      }
+      const item = randomQuiz10To16Questions[qIdx];
+      if (!item) return;
+
+      const isCorrect = optIdx === item.ans;
+      randomQuiz10To16Answered[qIdx] = isCorrect;
+
+      const card = document.getElementById(`rq-card-${qIdx}`);
+      const explainBox = document.getElementById(`rq-explain-${qIdx}`);
+      const statusEl = document.getElementById(`rq-status-${qIdx}`);
+      if (card) {
+        const buttons = card.querySelectorAll('.rq-option-btn');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-emerald-50');
+          if (idx === item.ans) {
+            btn.classList.remove('bg-stone-50', 'border-stone-200', 'text-stone-700');
+            btn.classList.add('bg-emerald-100', 'text-emerald-900', 'border-emerald-400', 'font-bold');
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-circle-check text-emerald-600 text-sm';
+          }
+          if (idx === optIdx && !isCorrect) {
+            btn.classList.remove('bg-stone-50', 'border-stone-200', 'text-stone-700');
+            btn.classList.add('bg-rose-100', 'text-rose-800', 'border-rose-300', 'line-through');
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = 'fa-solid fa-circle-xmark text-rose-600 text-sm';
+          }
+        });
+      }
+      if (explainBox) {
+        explainBox.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-200', 'bg-rose-50/80', 'border-rose-200');
+        if (isCorrect) {
+          explainBox.classList.add('bg-emerald-50/80', 'border-emerald-200');
+        } else {
+          explainBox.classList.add('bg-rose-50/80', 'border-rose-200');
+        }
+      }
+      if (statusEl) {
+        if (isCorrect) {
+          statusEl.className = 'font-bold text-emerald-700 text-sm sm:text-base flex items-center gap-1.5';
+          statusEl.innerHTML = `<i class="fa-regular fa-circle-check text-emerald-600"></i> <span>回答正確！</span>`;
+        } else {
+          statusEl.className = 'font-bold text-rose-700 text-sm sm:text-base flex items-center gap-1.5 flex-wrap';
+          statusEl.innerHTML = `<i class="fa-regular fa-circle-xmark text-rose-600"></i> <span>回答錯誤！正確答案：${item.options[item.ans]}</span>`;
+        }
+      }
+
+      updateRandomQuizScoreUI();
+    }
+
+    function reshuffleRandomQuiz10To16(scrollAndNotify = false) {
+      const listEl = document.getElementById('rq-questions-list');
+      const poolSizeEl = document.getElementById('rq-pool-size');
+      if (!listEl) return;
+
+      const pool = buildQuiz10To16Pool();
+      if (poolSizeEl) poolSizeEl.textContent = pool.length;
+
+      randomQuiz10To16Questions = fisherYatesShuffle(pool).slice(0, 25);
+      randomQuiz10To16Answered = {};
+
+      listEl.innerHTML = randomQuiz10To16Questions.map((item, qIdx) => {
+        const safeSpeech = item.q.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `
+          <div id="rq-card-${qIdx}" class="bg-stone-50/70 p-4 rounded-2xl border border-stone-200 shadow-2xs space-y-2.5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">
+                  第 ${qIdx + 1} 題 ・ ${item.unitCode} ${item.unitName}
+                </span>
+                <button onclick="speakText('${safeSpeech}')" class="touch-btn p-1.5 text-stone-400 hover:text-emerald-600 rounded-lg transition shrink-0" title="朗讀題目">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+              </div>
+              <div class="font-bold text-stone-900 text-sm sm:text-base leading-snug break-words">${qIdx + 1}. ${item.q}</div>
+
+              <div class="grid grid-cols-1 gap-1.5 mt-2.5">
+                ${item.options.map((opt, optIdx) => `
+                  <button onclick="handleRandomQuizOption(${qIdx}, ${optIdx})" class="rq-option-btn text-left p-2.5 rounded-xl border border-stone-200 bg-white hover:bg-emerald-50 text-xs sm:text-sm font-medium text-stone-700 transition flex items-center justify-between gap-2">
+                    <span class="break-words">${opt}</span>
+                    <i class="fa-regular fa-circle-check text-stone-300 text-xs shrink-0"></i>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div id="rq-explain-${qIdx}" class="hidden mt-3 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2.5">
+              <div id="rq-status-${qIdx}" class="font-bold text-emerald-700 text-sm sm:text-base flex items-center gap-1.5">
+                <i class="fa-regular fa-circle-check text-emerald-600"></i> <span>正確答案：${item.options[item.ans]}</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 sm:p-3.5 border border-stone-200/80 shadow-2xs space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-stone-900 text-xs sm:text-sm flex items-center gap-1.5">
+                    <i class="fa-regular fa-lightbulb text-amber-500"></i>
+                    <span>【詳細解析與說明】</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-bold">
+                    <i class="fa-solid fa-volume-high text-[10px]"></i> 點擊藍底日語詞彙可聽發音
+                  </span>
+                </div>
+                <p class="leading-loose text-stone-700 text-xs sm:text-sm break-words">${formatExplainWithAudio(item.explain)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateRandomQuizScoreUI();
+
+      if (scrollAndNotify) {
+        scrollToSection('quiz-10-16-section');
+        showToast('已從第 10～16 單元題庫重新隨機抽出 25 題！');
       }
     }
 
@@ -5826,11 +6159,22 @@
                       </div>
                     </div>
 
-                    <div id="explain-${chapter.id}-${qIdx}" class="hidden mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-                      <div class="font-bold text-emerald-800 flex items-center gap-1">
-                        <i class="fa-solid fa-circle-check"></i> 正確答案：${item.options[item.ans]}
+                    <div id="explain-${chapter.id}-${qIdx}" class="hidden mt-3 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2.5">
+                      <div id="explain-status-${chapter.id}-${qIdx}" data-answer="${item.options[item.ans]}" class="font-bold text-emerald-700 text-sm sm:text-base flex items-center gap-1.5">
+                        <i class="fa-regular fa-circle-check text-emerald-600"></i> <span>正確答案：${item.options[item.ans]}</span>
                       </div>
-                      <p class="leading-relaxed text-stone-700">${item.explain}</p>
+                      <div class="bg-white rounded-xl p-3 sm:p-3.5 border border-stone-200/80 shadow-2xs space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="font-bold text-stone-900 text-xs sm:text-sm flex items-center gap-1.5">
+                            <i class="fa-regular fa-lightbulb text-amber-500"></i>
+                            <span>【詳細解析與說明】</span>
+                          </div>
+                          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-bold">
+                            <i class="fa-solid fa-volume-high text-[10px]"></i> 點擊藍底日語詞彙可聽發音
+                          </span>
+                        </div>
+                        <p class="leading-loose text-stone-700 text-xs sm:text-sm break-words">${formatExplainWithAudio(item.explain)}</p>
+                      </div>
                     </div>
                   </div>
                 `).join('')}
@@ -6032,6 +6376,38 @@
 
         container.appendChild(chapterSection);
       });
+
+      // Add Units 10~16 Random 25-Question Quiz to Sidebar, Quick Jump & Pills
+      const rqOpt = document.createElement('option');
+      rqOpt.value = 'quiz-10-16-section';
+      rqOpt.textContent = '第 10～16 自我練習測驗（隨機 25 題）';
+      jumpSelect.appendChild(rqOpt);
+
+      const rqPill = document.createElement('button');
+      rqPill.className = 'pill-quiz-10-16-section touch-btn shrink-0 text-xs px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-800 text-emerald-700 font-bold transition border border-emerald-200 whitespace-nowrap flex items-center gap-1';
+      rqPill.innerHTML = '<i class="fa-solid fa-shuffle text-[11px]"></i> <span>10～16測驗</span>';
+      rqPill.onclick = () => scrollToSection('quiz-10-16-section');
+      pillsContainer.appendChild(rqPill);
+
+      const rqNavItem = document.createElement('a');
+      rqNavItem.href = '#quiz-10-16-section';
+      rqNavItem.className = 'quiz-10-16-nav-link flex items-center justify-between p-3 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/80 active:bg-emerald-100 transition group border border-emerald-100';
+      rqNavItem.innerHTML = `
+        <div class="truncate">
+          <span class="text-xs font-bold text-white bg-emerald-600 px-2 py-0.5 rounded-lg mr-1.5"><i class="fa-solid fa-shuffle text-[10px]"></i></span>
+          <span class="text-emerald-800 font-bold">第 10～16 自我練習測驗</span>
+        </div>
+        <i class="fa-solid fa-chevron-right text-emerald-500 text-xs group-hover:translate-x-0.5 transition"></i>
+      `;
+      rqNavItem.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollToSection('quiz-10-16-section');
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      });
+      sidebarNav.appendChild(rqNavItem);
+
+      reshuffleRandomQuiz10To16(false);
 
       // Add Vocab Summary & Grammar Summary options to Quick Jump select & render both summaries
       const vocabOpt = document.createElement('option');
